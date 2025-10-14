@@ -1,5 +1,6 @@
 package org.example.demo5.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.example.demo5.model.User.Student;
 import org.example.demo5.model.User.Teacher;
@@ -107,5 +108,19 @@ public class AdminController {
     @GetMapping("/teachers/batch/uids")
     public List<Teacher> listTeaByUids(@RequestParam List<String> uids) {
         return teacherService.listByUids(uids);
+    }
+    @GetMapping("/students/page")
+    public Page<Student> getStuPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+            ) {
+        return studentService.getPage(page, size);
+    }
+    @GetMapping("/teachers/page")
+    public Page<Teacher> getTeaPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+            ) {
+        return teacherService.getPage(page, size);
     }
 }
