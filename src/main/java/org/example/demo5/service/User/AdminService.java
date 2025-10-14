@@ -18,7 +18,7 @@ public class AdminService extends BaseService<Admin>{
                           RoleMapper roleMapper,
                           PasswordUtil passwordUtil,
                           JwtUtil jwtUtil) {
-        super(adminMapper, roleMapper, passwordUtil, jwtUtil, "TEACHER");
+        super(adminMapper, roleMapper, passwordUtil, jwtUtil, "ADMIN");
         this.adminMapper = adminMapper;
     }
 

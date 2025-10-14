@@ -1,6 +1,7 @@
 package org.example.demo5.filter;
 
 
+import cn.hutool.core.text.AntPathMatcher;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -26,7 +27,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private JwtUtil jwtUtil;
     @Autowired
     private RoleMapper roleMapper;
+    private static final AntPathMatcher MATCHER = new AntPathMatcher();
+    private static final String[] SKIP = {
+            "/auth/**",
+            "/swagger-ui/**",
+            "/v3/api-docs/**"
+    };
     @Override
+
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain chain) throws ServletException,

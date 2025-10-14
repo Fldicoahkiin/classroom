@@ -1,5 +1,6 @@
 package org.example.demo5.service.User;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.example.demo5.mapper.User.RoleMapper;
 import org.example.demo5.mapper.User.StudentMapper;
 import org.example.demo5.model.User.Student;
@@ -39,4 +40,10 @@ public class StudentService extends BaseService<Student> {
 
     public List<Student> listByIds(List<Integer> ids) { return studentMapper.selectBatchByIds(ids); }
     public List<Student> listByUids(List<String> uids) { return studentMapper.selectBatchByUids(uids); }
+
+    // 直接在 StudentService.java 里追加
+    public Page<Student> getPage(int page, int size) {
+        return studentMapper.selectPage(new Page<>(page, size), null);
+    }
+
 }

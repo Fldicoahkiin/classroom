@@ -1,7 +1,9 @@
 package org.example.demo5.service.User;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.example.demo5.mapper.User.RoleMapper;
 import org.example.demo5.mapper.User.TeacherMapper;
+import org.example.demo5.model.User.Student;
 import org.example.demo5.model.User.Teacher;
 import org.example.demo5.util.JwtUtil;
 import org.example.demo5.util.PasswordUtil;
@@ -39,4 +41,7 @@ public class TeacherService extends BaseService<Teacher> {
 
     public List<Teacher> listByIds(List<Integer> ids) { return teacherMapper.selectBatchByIds(ids); }
     public List<Teacher> listByUids(List<String> uids) { return teacherMapper.selectBatchByUids(uids); }
+    public Page<Teacher> getPage(int page, int size) {
+        return teacherMapper.selectPage(new Page<>(page, size), null);
+    }
 }

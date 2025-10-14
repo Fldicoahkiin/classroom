@@ -31,6 +31,11 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        // 2. 角色隔离
+                        .requestMatchers("/student/**").hasRole("student")
+                        .requestMatchers("/teacher/**").hasRole("teacher")
+                        .requestMatchers("/admin/**").hasRole("admin")
+                        //3. 其余要携带token
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

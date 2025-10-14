@@ -50,7 +50,7 @@ public abstract class BaseService<T extends BaseUser> {
         T user = userMapper.selectByUid(dto.getUid());
         if (user == null ||
                 !passwordUtil.matches(dto.getPassword(), user.getPassword())) {
-            return new LoginResponseDto(null, "登录失败");
+            return new LoginResponseDto(null, "登录失败，密码错误");
         }
         String jwt = jwtUtil.generateToken(user.getUid(), user.getName(),
                 user.getUuid(), roleTag);
